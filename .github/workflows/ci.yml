@@ -1,0 +1,38 @@
+name: CI - Tests
+
+on:
+  # Se ejecuta al hacer push directo a main
+  push:
+    branches:
+      - main
+
+jobs:
+  tests:
+    name: Ejecutar Pruebas
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1) Descargar el código del repositorio
+      - name: Obtener código
+        uses: actions/checkout@v4
+
+      # 2) Configurar PHP 8.3 y las extensiones necesarias para Laravel
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, xml, pdo, pdo_sqlite, pdo_mysql, sqlite3
+
+      # 3) Instalar las dependencias de Composer usando composer.lock
+      - name: Instalar dependencias
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      # 4) Crear el archivo .env de prueba y generar la APP_KEY
+      - name: Preparar entorno
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      # 5) Ejecutar la suite de pruebas automatizadas de Laravel
+      - name: Ejecutar pruebas
+        run: php artisan test
