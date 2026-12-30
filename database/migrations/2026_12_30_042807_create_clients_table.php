@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name', 150)->index();
             $table->string('identification', 50)->unique();
             $table->string('email', 150)->nullable();
-            $table->timestamps();
+            $table->timestamps(); // created_at, updated_at. Necesario para registrar la fecha de actualización si un cliente hace mas solicitudes de soporte y se actualiza su información de contacto
         });
     }
 

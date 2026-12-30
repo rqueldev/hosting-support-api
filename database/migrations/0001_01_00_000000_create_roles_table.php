@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('roles', function (Blueprint $table) {
             $table->id();
             $table->string('tag', 30)->unique(); // admin, operador
-            $table->timestamps();
+            $table->timestamps(); // created_at, updated_at
         });
     }
 

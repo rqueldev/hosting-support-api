@@ -4,6 +4,8 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -18,6 +20,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $fillable = [
+        'role_id',
         'name',
         'email',
         'password',
@@ -28,6 +31,7 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+
     protected $hidden = [
         'password',
         'remember_token',
@@ -45,4 +49,23 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Usuario pertenece a un rol
+    public function role(): BelongsTo
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    // Un usuario puede tener muchos tickets asignados (asesores)
+    public function assignedTickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class, 'assigned_to');
+    }
+
+    // Un usuario puede tener muchos registros de historial de cambios de tickets (quien hizo el cambio)
+    public function historyChanges(): HasMany
+    {
+        return $this->hasMany(TicketHistory::class, 'changed_by_user_id');
+    }
+
 }
