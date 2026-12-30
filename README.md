@@ -5,9 +5,7 @@ Aplicación en Laravel 12 para registrar y dar seguimiento a solicitudes (ticket
 ## Requisitos
 
 * PHP 8.2+ (en mi equipo trabajo con PHP 8.3)
-
 * Composer
-
 * MySQL (uso WAMP en local)
 
 ## Puesta en marcha en local
@@ -23,12 +21,13 @@ Aplicación en Laravel 12 para registrar y dar seguimiento a solicitudes (ticket
 
 2. Crea la base de datos `hosting_support_db` en MySQL (por ejemplo desde phpMyAdmin).
 
-3. Prepara el archivo `.env`, genera la clave de la app y corre las migraciones:
+3. Prepara el archivo `.env`, genera la clave de la app y corre las migraciones con los seeders iniciales (roles, categorías activas y usuarios de prueba):
 
    ```
    copy .env.example .env
    php artisan key:generate
    php artisan migrate
+   php artisna db:seed
    
    ```
 
@@ -44,6 +43,14 @@ Aplicación en Laravel 12 para registrar y dar seguimiento a solicitudes (ticket
    ```
 
    Luego entra a `http://127.0.0.1:8000` para comprobar que responde.
+
+## Usuario de prueba 
+
+* Correo: admin@hosting-support.local
+* Contraseña: ChangeMe123!*
+* Rol: admin
+
+(También se crea un usuario operador con correo operador@hosting-support.local y contraseña ChangeMe123!*)
 
 ## Pruebas y CI
 
