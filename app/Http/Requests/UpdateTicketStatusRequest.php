@@ -2,9 +2,7 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Ticket;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class UpdateTicketStatusRequest extends FormRequest
 {
@@ -16,26 +14,24 @@ class UpdateTicketStatusRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // Estatus al que se desea cambiar el ticket
-            'status' => [
-                'required',
-                'string',
-                Rule::in([
-                    Ticket::STATUS_EN_PROCESO,
-                    Ticket::STATUS_RESUELTA,
-                    Ticket::STATUS_RECHAZADA,
-                ]),
-            ],
             // Nota que se agrega al historial del ticket
             'note' => [
                 'nullable',
                 'string',
                 'max:1000',
-                'required_if:status,resuelta,rechazada',
             ],
 
             // assigned_to y changed_by_user_id se obtienen del usuario autenticado
 
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'note.required' => 'La nota de seguimiento es obligatoria para resolver o rechazar el ticket.',
+            'note.min' => 'La nota debe tener al menos 3 caracteres.',
+            'note.max' => 'La nota no puede superar los 1000 caracteres.',
         ];
     }
 }
